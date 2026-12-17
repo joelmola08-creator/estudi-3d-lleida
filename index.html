@@ -1,77 +1,198 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estudi 3D Lleida · Arquitectura Tècnica</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f6f9; color: #333; }
-        header { background-color: #1e293b; color: white; padding: 40px 20px; text-align: center; }
-        header h1 { margin: 0; font-size: 2.5em; }
-        header p { color: #cbd5e1; font-size: 1.1em; }
-        .container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
-        .card { background: white; padding: 25px; margin-bottom: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
-        h2 { color: #0f172a; border-bottom: 2px solid #3b82f6; padding-bottom: 8px; }
-        .grid { display: flex; gap: 20px; flex-wrap: wrap; }
-        .box { flex: 1; min-width: 250px; background: #f8fafc; padding: 15px; border-left: 4px solid #3b82f6; border-radius: 4px; }
-        .placeholder { background: #e2e8f0; border: 2px dashed #94a3b8; padding: 40px; text-align: center; color: #475569; border-radius: 6px; margin-top: 15px; }
-        footer { text-align: center; padding: 20px; background: #1e293b; color: #94a3b8; margin-top: 40px; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudi 3D Lleida | Arquitectura Tècnica i Fotogrametria</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --ink: #111827;
+      --muted: #52525b;
+      --accent: #0f172a;
+      --highlight: #c2410c;
+      --border: #e4e4e7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 5%;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700; font-size: 1.25rem;
+      letter-spacing: -0.03em; color: var(--accent); text-decoration: none;
+    }
+    .logo span { color: var(--highlight); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff; padding: 5.5rem 5% 4.5rem;
+    }
+    .hero-inner { max-width: 1120px; margin: 0 auto; }
+    .tag {
+      display: inline-block; font-size: 0.75rem; text-transform: uppercase;
+      letter-spacing: 0.12em; color: #fdba74;
+      border: 1px solid rgba(253, 186, 116, 0.35);
+      padding: 0.3rem 0.8rem; border-radius: 999px; margin-bottom: 1.25rem;
+    }
+    header h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.1; letter-spacing: -0.03em;
+      max-width: 780px; margin-bottom: 1.25rem;
+    }
+    header p { color: #cbd5e1; font-size: 1.05rem; max-width: 640px; margin-bottom: 2.5rem; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.5rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .kpi strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 1.75rem; color: #ffffff; }
+    .kpi span { font-size: 0.85rem; color: #94a3b8; }
+    section { max-width: 1120px; margin: 0 auto; padding: 4.5rem 5%; border-bottom: 1px solid var(--border); }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 1rem; margin-bottom: 2.25rem;
+    }
+    .section-num {
+      font-family: 'Space Grotesk', sans-serif; color: var(--highlight);
+      font-weight: 700; font-size: 0.85rem; display: block; margin-bottom: 0.3rem;
+    }
+    h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.95rem; letter-spacing: -0.02em; }
+    .section-desc { max-width: 520px; color: var(--muted); font-size: 0.95rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.75rem; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem; }
+    .panel h3 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    td { padding: 0.65rem 0; border-bottom: 1px solid var(--border); text-align: left; }
+    td:last-child { text-align: right; font-weight: 600; }
+    .viewer-box {
+      background: #0f172a; border-radius: 8px; overflow: hidden;
+      border: 1px solid var(--border); margin-bottom: 2.25rem;
+    }
+    .viewer-box iframe { width: 100%; height: 480px; border: none; display: block; }
+    .viewer-caption {
+      background: #1e293b; color: #e2e8f0; padding: 0.75rem 1.25rem;
+      font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;
+    }
+    .media-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .media-card img { width: 100%; height: 230px; object-fit: cover; display: block; border-bottom: 1px solid var(--border); }
+    .chart-card img { height: auto; object-fit: contain; padding: 0.75rem; background: #fff; }
+    .media-body { padding: 1.25rem; }
+    .media-body h4 { font-family: 'Space Grotesk', sans-serif; margin-bottom: 0.35rem; }
+    .media-body p { font-size: 0.88rem; color: var(--muted); }
+    footer { background: #0f172a; color: #94a3b8; padding: 3rem 5%; font-size: 0.9rem; }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 700px) { .nav-links { display: none; } .viewer-box iframe { height: 340px; } }
+  </style>
 </head>
 <body>
 
-<header>
-    <h1>Estudi 3D Lleida</h1>
-    <p>Despatx d'Arquitectura Tècnica · Fotogrametria, Anàlisi de Dades i IA</p>
-</header>
+  <nav>
+    <a href="#" class="logo">ESTUDI 3D <span>LLEIDA</span></a>
+    <ul class="nav-links">
+      <li><a href="#infraestructura">Infraestructura</a></li>
+      <li><a href="#exterior">Patrimoni Exterior</a></li>
+      <li><a href="#interior">Interiorisme 3D + IA</a></li>
+      <li><a href="#rendiment">Analítica</a></li>
+    </ul>
+  </nav>
 
-<div class="container">
-    <div class="card">
-        <h2>1. Viabilitat i Infraestructura del Despatx</h2>
-        <div class="grid">
-            <div class="box">
-                <h3>Pressupost (TCO a 3 anys)</h3>
-                <p><strong>Cost total:</strong> 3.717,84 €</p>
-                <p><strong>Equipament:</strong> 2 estacions de treball (3.000 €)</p>
-                <p><strong>Llicències i llum:</strong> 717,84 €</p>
-            </div>
-            <div class="box">
-                <h3>Ciberseguretat</h3>
-                <p>✔ Còpies de seguretat 3-2-1</p>
-                <p>✔ Autenticació 2FA obligatòria</p>
-                <p>✔ Xifratge de discs i arxius AES-256</p>
-            </div>
-        </div>
+  <header>
+    <div class="hero-inner">
+      <span class="tag">Arquitectura Tècnica · Fotogrametria · IA</span>
+      <h1>Digitalització arquitectònica i aixecaments 3D d'alta precisió.</h1>
+      <p>Despatx tècnic especialitzat en inspecció de patologies estructurals, aixecament fotogramètric d'interiors i visualització de propostes de reforma mitjançant intel·ligència artificial.</p>
+      <div class="kpi-strip">
+        <div class="kpi"><strong>0,22 %</strong><span>Error mètric en parament exterior</span></div>
+        <div class="kpi"><strong>407</strong><span>Fotografies processades (M3 + M4)</span></div>
+        <div class="kpi"><strong>747.876</strong><span>Triangles de malla 3D generats</span></div>
+        <div class="kpi"><strong>10.713,84 €</strong><span>Inversió TCO a 3 anys (2 llocs)</span></div>
+      </div>
     </div>
+  </header>
 
-    <div class="card">
-        <h2>2. Encàrrec Exterior: Inspecció de Patologies</h2>
-        <p><strong>Element:</strong> Mur d'església (Tàrrega) · Estudi de fissures i desviacions.</p>
-        <div class="placeholder">
-            [ Aquí inserirem el model 3D interactiu de Sketchfab quan estigui processat ]
-        </div>
+  <section id="infraestructura">
+    <div class="section-header">
+      <div>
+        <span class="section-num">01 / VIABILITAT I EQUIPAMENT</span>
+        <h2>Infraestructura del Despatx</h2>
+      </div>
+      <p class="section-desc">Dimensionament de maquinari, llicències professionals i protocols de seguretat per a fluxos de treball fotogramètrics.</p>
     </div>
-
-    <div class="card">
-        <h2>3. Encàrrec Interior + Propostes amb IA</h2>
-        <p><strong>Espai:</strong> Modelat 3D d'interior i 3 propostes de reforma generades amb IA.</p>
-        <div class="placeholder">
-            [ Aquí inserirem el model 3D interior de Sketchfab i les comparatives d'IA ]
-        </div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Pressupost TCO (Horitzó 3 anys)</h3>
+        <table>
+          <tr><td>2 Estacions de treball (RTX 5060 · 32 GB RAM) + Accessoris</td><td>3.600,00 €</td></tr>
+          <tr><td>2 Llicències Agisoft Metashape Professional</td><td>6.540,00 €</td></tr>
+          <tr><td>Emmagatzematge al núvol (Google Workspace / Drive 2 TB)</td><td>360,00 €</td></tr>
+          <tr><td>Consum elèctric estimat (3 anys)</td><td>213,84 €</td></tr>
+          <tr><td><strong>Cost Total TCO (148,80 €/mes per tècnic)</strong></td><td><strong>10.713,84 €</strong></td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Arquitectura de Dades i Ciberseguretat</h3>
+        <table>
+          <tr><td>Estratègia de còpies de seguretat</td><td>Regla 3-2-1</td></tr>
+          <tr><td>Control d'accés als comptes i repositoris</td><td>Autenticació 2FA</td></tr>
+          <tr><td>Protecció de còpies externes i fitxers sensibles</td><td>Xifratge AES-256</td></tr>
+          <tr><td>Entorn d'anàlisi estadística i gràfica</td><td>Python · Google Colab</td></tr>
+          <tr><td>Publicació de models 3D per a clients</td><td>Sketchfab WebGL</td></tr>
+        </table>
+      </div>
     </div>
+  </section>
 
-    <div class="card">
-        <h2>4. Anàlisi de Dades i Rendiment</h2>
-        <p>Comparativa de temps de processament, ús de RAM i precisió dels models.</p>
-        <div class="placeholder">
-            [ Aquí inserirem els gràfics generats a Google Colab ]
-        </div>
+  <section id="exterior">
+    <div class="section-header">
+      <div>
+        <span class="section-num">02 / INSPECCIÓ DE PATOLOGIES</span>
+        <h2>Mur de l'Ermita de Sant Eloi (Tàrrega)</h2>
+      </div>
+      <p class="section-desc">Aixecament fotogramètric exterior per a la detecció, inventari i amidament de fissures estructurals en parament de pedra.</p>
     </div>
-</div>
+    <div class="grid-2">
+      <div class="panel">
+        <h3>Mètriques d'Aixecament Exterior (M3)</h3>
+        <table>
+          <tr><td>Volum de captures útils</td><td>78 fotografies</td></tr>
+          <tr><td>Núvol dens / Triangles de malla</td><td>2.427.088 pts / 372.228 tri</td></tr>
+          <tr><td>Amplada real escalada del parament</td><td>346,50 cm</td></tr>
+          <tr><td>Error relatiu mitjà de validació</td><td>0,22 % (subcentimètric)</td></tr>
+          <tr><td>Fissures inventariades (longitud mitjana)</td><td>3 fissures (18,17 cm)</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Diagnosi Tècnica del Parament</h3>
+        <p style="color: var(--muted); font-size: 0.93rem; margin-bottom: 1rem;">
+          La reconstrucció 3D ha permès cartografiar tres fissures principals (F1 de 14,5 cm, F2 de 15,2 cm i F3 de 23,8 cm), pèrdua de morter de rejuntat i enfonsament local a la zona central del mur.
+        </p>
+        <p style="color: var(--muted); font-size: 0.93rem;">
+          La rugositat natural de la pedra calcària ha garantit una correspondència fotogramètrica d'alta fiabilitat amb un temps total de procés inferior als 3 minuts.
+        </p>
+      </div>
+    </div>
+  </section>
 
-<footer>
-    <p>Projecte d'Informàtica · GATE · Estudi 3D Lleida (2026)</p>
-</footer>
-
-</body>
-</html>
+  <section id="interior">
+    <div class="section-header">
+      <div>
